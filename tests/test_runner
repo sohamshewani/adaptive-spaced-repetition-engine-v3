@@ -1,0 +1,19 @@
+import unittest
+from com.example.flashcardsystem import FlashcardSystem
+
+
+class TestFlashcardSystem(unittest.TestCase):
+    def setUp(self):
+        self.system = FlashcardSystem()
+
+    def test_add_flashcard(self):
+        self.system.add_flashcard('Test Question', 'Test Answer')
+        self.assertIn('Test Question', self.system.get_all_flashcards())
+
+    def test_remove_flashcard(self):
+        self.system.add_flashcard('Test Question', 'Test Answer')
+        self.system.remove_flashcard('Test Question')
+        self.assertNotIn('Test Question', self.system.get_all_flashcards())
+
+if __name__ == '__main__':
+    unittest.main()
